@@ -61,6 +61,13 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      # Same signing key every run, so each new build installs over the old one.
+      - name: Restore debug keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: sajjad-aether-debug-keystore-v1
+
       - name: Build debug APK
         env:
           ORG_GRADLE_PROJECT_org.gradle.java.installations.auto-download: 'false'

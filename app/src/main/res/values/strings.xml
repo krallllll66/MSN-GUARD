@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">MSN-GUARD</string>
-    <string name="vpn_channel_name">MSN-GUARD</string>
-    <string name="vpn_notification">MSN-GUARD is running</string>
+    <string name="app_name">Sajjad Aether</string>
+    <string name="vpn_channel_name">Sajjad Aether</string>
+    <string name="vpn_notification">Sajjad Aether is running</string>
 
     <!-- Quick Tile strings -->
-    <string name="vpn_tile_label">MSN-GUARD</string>
+    <string name="vpn_tile_label">Sajjad Aether</string>
     <string name="vpn_connected">Connected</string>
     <string name="vpn_disconnected">Disconnected</string>
     <string name="vpn_connecting">Connecting…</string>
