@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">MSN-GUARD</string>
-    <string name="vpn_channel_name">MSN-GUARD</string>
-    <string name="vpn_notification">MSN-GUARD работает</string>
+    <string name="app_name">Saccad-Eather</string>
+    <string name="vpn_channel_name">Saccad-Eather</string>
+    <string name="vpn_notification">Saccad-Eather работает</string>
 
     <!-- Quick Tile strings -->
-    <string name="vpn_tile_label">MSN-GUARD</string>
+    <string name="vpn_tile_label">Saccad-Eather</string>
     <string name="vpn_connected">Подключено</string>
     <string name="vpn_disconnected">Отключено</string>
     <string name="vpn_connecting">Подключение…</string>

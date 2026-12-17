@@ -88,10 +88,10 @@ object LogCipher {
     fun writeKeyFile(dest: File) {
         dest.writeText(
             """
-MSN-GUARD · Log Key
+Saccad-Eather · Log Key
 ===================
 
-This file decrypts connection logs exported by MSN-GUARD ${appVersionReadable()}.
+This file decrypts connection logs exported by Saccad-Eather ${appVersionReadable()}.
 
 What the log is
 ---------------

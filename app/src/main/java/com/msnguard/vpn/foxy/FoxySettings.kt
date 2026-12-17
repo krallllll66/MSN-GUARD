@@ -1,6 +1,6 @@
 package com.msnguard.vpn.foxy
 
-/** Minimal settings surface for the Foxy transport in MSN-GUARD. */
+/** Minimal settings surface for the Foxy transport in Saccad-Eather. */
 object FoxySettings {
     enum class TlsSplitMode { OFF, FIRST_BYTE, SNI }
 

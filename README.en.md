@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.png" width="150" alt="MSN-GUARD">
+<img src="docs/logo.png" width="150" alt="Saccad-Eather">
 
-# MSN-GUARD
+# Saccad-Eather
 
 **A device-wide Android tunnel for difficult networks**
 
@@ -20,10 +20,10 @@
 ## A quick look
 
 <p align="center">
-  <img src="docs/msn-guard-dashboard.jpg" width="380" alt="MSN-GUARD dashboard showing a connected WireGuard session, live traffic statistics, transport choices, and a chained Psiphon over WARP status">
+  <img src="docs/msn-guard-dashboard.jpg" width="380" alt="Saccad-Eather dashboard showing a connected WireGuard session, live traffic statistics, transport choices, and a chained Psiphon over WARP status">
 </p>
 
-MSN-GUARD is built for people who need a full-device connection on networks where a single tunnel is not enough. The app owns Android's `VpnService` and TUN interface, so traffic from every application can follow the selected route without per-app proxy settings.
+Saccad-Eather is built for people who need a full-device connection on networks where a single tunnel is not enough. The app owns Android's `VpnService` and TUN interface, so traffic from every application can follow the selected route without per-app proxy settings.
 
 The interface keeps the important state visible: session time, latency, traffic, speed, exit location, active method, and the health of a chained route. The details that make a route survive a particular network remain intentionally quiet; this page describes the system without publishing its sensitive operating recipe.
 
@@ -82,7 +82,7 @@ The Kotlin layer owns Android lifecycle, permissions, TUN setup, settings, profi
 
 ## Discovery, MTU, and verification
 
-MSN-GUARD treats connection as a measured process. Depending on the selected method, it can discover candidate endpoints, test more than one address family, apply a bounded probe budget, choose an MTU, and verify that useful bytes cross the tunnel. A server or gateway that merely accepts a handshake is not enough.
+Saccad-Eather treats connection as a measured process. Depending on the selected method, it can discover candidate endpoints, test more than one address family, apply a bounded probe budget, choose an MTU, and verify that useful bytes cross the tunnel. A server or gateway that merely accepts a handshake is not enough.
 
 The same principle is used by the automatic fallback logic: a route can be demoted when its listener is alive but its data path is empty. Cached choices help the next connection start quickly, while fresh checks remain available when the network changes.
 
@@ -112,7 +112,7 @@ Do not put credentials, identity material, private keys, or user traffic in issu
 
 ## Support the project
 
-If MSN-GUARD is useful to you, donations help cover development and testing. Always select the correct network before sending funds.
+If Saccad-Eather is useful to you, donations help cover development and testing. Always select the correct network before sending funds.
 
 ```text
 Ethereum Chain
@@ -130,7 +130,7 @@ Solana Chain
 
 ## License
 
-MSN-GUARD is released under [GNU AGPL-3.0](LICENSE). Bundled components are distributed under their respective licenses, including the licenses documented for quiche, BadVPN, lwIP, Psiphon, Tor, and lyrebird.
+Saccad-Eather is released under [GNU AGPL-3.0](LICENSE). Bundled components are distributed under their respective licenses, including the licenses documented for quiche, BadVPN, lwIP, Psiphon, Tor, and lyrebird.
 
 <div align="center">
 

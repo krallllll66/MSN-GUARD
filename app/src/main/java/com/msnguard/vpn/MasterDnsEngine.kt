@@ -72,7 +72,7 @@ object MasterDnsEngine {
         // FULL active pool — measured at 18,000 chars on a 700-resolver
         // session, eleven of them in one log export. Fed whole into
         // ConnectionLog they pushed the log screen's render into ANR
-        // territory ("MSN-GUARD isn't responding" whenever the user opened
+        // territory ("Saccad-Eather isn't responding" whenever the user opened
         // Log while MasterDNS ran; every other transport was fine because
         // nothing else emits monster lines). The diagnostic value of a
         // machine list this size is ~zero — the count matters, the roster

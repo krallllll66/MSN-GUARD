@@ -758,7 +758,7 @@ class MainActivity : Activity() {
         // now a thin signal trace that idles flat and grey, and ripples in the
         // connected accent once traffic is flowing. One 48-point path repainted at
         // 20fps only while connected — no bitmaps, no extra APK weight.
-        footerWave = OrbitFooterWave(this, palette, Strings.t("SECURED BY MSN-GUARD"))
+        footerWave = OrbitFooterWave(this, palette, Strings.t("SECURED BY Saccad-Eather"))
         statusLed = View(this).apply {
             background = Sculpt.sculptedBackground(
                 resources.displayMetrics.density,
@@ -1776,7 +1776,7 @@ class MainActivity : Activity() {
             marginEnd = dp(8)
         }
         addView(statusLed, statusLed.layoutParams)
-        addView(label(Strings.t("MSN-GUARD"), 13f, MUTED, TypefaceStyle.MEDIUM).apply {
+        addView(label(Strings.t("Saccad-Eather"), 13f, MUTED, TypefaceStyle.MEDIUM).apply {
             letterSpacing = spacing(0.14f)
         })
         addView(label(appVersion(), 11f, MUTED).apply {
@@ -4032,7 +4032,7 @@ class MainActivity : Activity() {
      *
      * The eight DNS modes are read top to bottom exactly as SlipNet's single
      * column editor presents them (EditProfileScreen.kt, the normal-profile
-     * branch); the one row MSN-GUARD adds — the per-profile MTU — comes last,
+     * branch); the one row Saccad-Eather adds — the per-profile MTU — comes last,
      * just before the form's shared Parallel/Fast rows and Save.
      *
      * [resolverHost] holds the form's shared Resolver source / list / import
@@ -4823,7 +4823,7 @@ class MainActivity : Activity() {
             12f, MUTED, TypefaceStyle.REGULAR,
         ).apply { setPadding(0, dp(12), 0, 0) }
 
-        // MSN-GUARD's own addition, last as agreed: the per-profile MTU.
+        // Saccad-Eather's own addition, last as agreed: the per-profile MTU.
         val mtuRow = number(
             Strings.t("Tunnel MTU"), s.tunMtu,
             SlipNetSettings.MIN_TUN_MTU..SlipNetSettings.MAX_TUN_MTU,
@@ -6827,7 +6827,7 @@ class MainActivity : Activity() {
             .toList()
         val app = fromDisk?.takeIf { it.isNotBlank() } ?: ConnectionLog.snapshot().joinToString("\n")
         return buildString {
-            append("MSN-GUARD ")
+            append("Saccad-Eather ")
             append(appVersionOrNull() ?: "?")
             append(" · ")
             append(transportLabel())
@@ -6867,7 +6867,7 @@ class MainActivity : Activity() {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 val clipboard = getSystemService(ClipboardManager::class.java)
-                clipboard?.setPrimaryClip(ClipData.newPlainText(Strings.t("MSN-GUARD log"), text))
+                clipboard?.setPrimaryClip(ClipData.newPlainText(Strings.t("Saccad-Eather log"), text))
                 // Always confirm, on every Android version. Android 13+ shows its
                 // own clipboard chip, so this is briefly a duplicate there — but a
                 // silent COPY on a long log is indistinguishable from a broken
@@ -6906,7 +6906,7 @@ class MainActivity : Activity() {
                         Intent.createChooser(
                             Intent(Intent.ACTION_SEND)
                                 .setType("text/plain")
-                                .putExtra(Intent.EXTRA_SUBJECT, "MSN-GUARD log")
+                                .putExtra(Intent.EXTRA_SUBJECT, "Saccad-Eather log")
                                 .putExtra(Intent.EXTRA_STREAM, uri)
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
                             Strings.t("Share log"),
@@ -6940,7 +6940,7 @@ class MainActivity : Activity() {
                         Intent.createChooser(
                             Intent(Intent.ACTION_SEND)
                                 .setType("text/plain")
-                                .putExtra(Intent.EXTRA_SUBJECT, "MSN-GUARD Log Key")
+                                .putExtra(Intent.EXTRA_SUBJECT, "Saccad-Eather Log Key")
                                 .putExtra(Intent.EXTRA_STREAM, uri)
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
                             Strings.t("Log Key"),
@@ -7491,7 +7491,7 @@ class MainActivity : Activity() {
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { bottomMargin = dp(8) })
 
-        content.addView(label(Strings.t("Choose how MSN-GUARD connects"), 14f, MUTED), LinearLayout.LayoutParams(
+        content.addView(label(Strings.t("Choose how Saccad-Eather connects"), 14f, MUTED), LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { marginStart = dp(4); bottomMargin = dp(24) })
@@ -8371,7 +8371,7 @@ class MainActivity : Activity() {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(8) })
-            body.addView(label("MSN-GUARD ${appVersion()}", 11.5f, Sculpt.withAlpha(MUTED, 0.7f)).apply {
+            body.addView(label("Saccad-Eather ${appVersion()}", 11.5f, Sculpt.withAlpha(MUTED, 0.7f)).apply {
                 gravity = Gravity.CENTER_HORIZONTAL
                 letterSpacing = spacing(0.06f)
                 setPadding(0, dp(22), 0, 0)
@@ -10182,9 +10182,9 @@ class MainActivity : Activity() {
         // re-worded — the author's voice, exactly as the user wrote it.
 
         val message = label(
-            "درود دوستان، بنده MSN-GUARD رو تنهایی ساختم، با کلی زحمت و صرف زمان و تست و خطا، فقط برای اینکه یه چیزی داشته باشیم که وقتی اینترنت سخت می‌شه، واقعاً کار کنه.\n" +
+            "درود دوستان، بنده Saccad-Eather رو تنهایی ساختم، با کلی زحمت و صرف زمان و تست و خطا، فقط برای اینکه یه چیزی داشته باشیم که وقتی اینترنت سخت می‌شه، واقعاً کار کنه.\n" +
                 "از اول هم قرارم این بوده که این برنامه همیشه رایگان بمونه. نه اشتراک می‌فروشم و نه قراره یه روز بیدار بشید ببینید یه قابلیتش قفل شده.\n" +
-                "ولی نگه داشتنش خرج داره؛ وقت، سرور، تست روی گوشی‌های مختلف... اگه MSN-GUARD یه جایی به کارتون اومده، یه لبخند کوچیک رو لبتون آورده، یا یه شب که همه‌چی قطع بود وصلتون کرده، می‌تونید با یه فنجان قهوه ازم تشکر کنید ☕\n" +
+                "ولی نگه داشتنش خرج داره؛ وقت، سرور، تست روی گوشی‌های مختلف... اگه Saccad-Eather یه جایی به کارتون اومده، یه لبخند کوچیک رو لبتون آورده، یا یه شب که همه‌چی قطع بود وصلتون کرده، می‌تونید با یه فنجان قهوه ازم تشکر کنید ☕\n" +
                 "اجباری نیست، اصلاً. همین که اینجایید و ازش استفاده می‌کنید، خودش بزرگ‌ترین حمایته. ولی اگه دوست داشتید، هر فنجون قهوه یعنی یه ساعت بیشتر وقت برای آپدیت بعدی، یه باگ کمتر، یه سرور بهتر.\n" +
                 "☕ یه قهوه مهمونم کن\n" +
                 "مرسی که هستید.",
@@ -10401,7 +10401,7 @@ class MainActivity : Activity() {
         }
         showChoiceSheet(
             title = Strings.t("Tunnel type"),
-            subtitle = Strings.t("How MSN-GUARD carries your traffic"),
+            subtitle = Strings.t("How Saccad-Eather carries your traffic"),
             options = listOf(CoreConfig.TUNNEL_MODE_VPN, CoreConfig.TUNNEL_MODE_PROXY),
             selected = CoreConfig.tunnelMode(this),
             label = { if (it == CoreConfig.TUNNEL_MODE_VPN) Strings.t("VPN (whole device)") else Strings.t("SOCKS proxy") },
@@ -11296,7 +11296,7 @@ class MainActivity : Activity() {
             addView(createHeaderBackButton { closeTrafficMonitorScreen() }, LinearLayout.LayoutParams(dp(48), dp(48)))
             addView(label(Strings.t("Traffic monitor"), 22f, INK, TypefaceStyle.MEDIUM).apply { setPadding(dp(4), 0, 0, 0) })
         })
-        content.addView(label(Strings.t("Traffic carried by MSN-GUARD. Per-app attribution is not available from encrypted tunnel counters."), 14f, MUTED), LinearLayout.LayoutParams(
+        content.addView(label(Strings.t("Traffic carried by Saccad-Eather. Per-app attribution is not available from encrypted tunnel counters."), 14f, MUTED), LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { marginStart = dp(4); bottomMargin = dp(24) })
@@ -11460,7 +11460,7 @@ class MainActivity : Activity() {
             addView(label(Strings.t("Donate"), 22f, INK, TypefaceStyle.MEDIUM).apply { setPadding(dp(4), 0, 0, 0) })
         })
         content.addView(label(
-            Strings.t("Thank you for supporting the development and upkeep of MSN-GUARD. If this app helped you get through a filtered network, a small tip keeps the servers running and the updates coming."),
+            Strings.t("Thank you for supporting the development and upkeep of Saccad-Eather. If this app helped you get through a filtered network, a small tip keeps the servers running and the updates coming."),
             14f, MUTED,
         ), LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -11521,7 +11521,7 @@ class MainActivity : Activity() {
 
         // The message, always Persian, exactly as the user wrote it.
         coffeeCard.addView(label(
-            "برنامه MSN-GUARD همیشه رایگانه، و رایگان می‌مونه. اگه یه جایی به کارت اومد، یه قهوه مهمونم کن ☕",
+            "برنامه Saccad-Eather همیشه رایگانه، و رایگان می‌مونه. اگه یه جایی به کارت اومد، یه قهوه مهمونم کن ☕",
             14f, INK,
         ), LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -12786,7 +12786,7 @@ class MainActivity : Activity() {
             }, LinearLayout.LayoutParams(dp(88), dp(40)).apply { marginEnd = dp(4) })
         }
         content.addView(header)
-        content.addView(label(Strings.t("Choose which apps use MSN-GUARD. Changes apply next connection."), 14f, MUTED), LinearLayout.LayoutParams(
+        content.addView(label(Strings.t("Choose which apps use Saccad-Eather. Changes apply next connection."), 14f, MUTED), LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { marginStart = dp(48); topMargin = dp(-8); bottomMargin = dp(20) })
@@ -15184,7 +15184,7 @@ class MainActivity : Activity() {
         val settings = SplitTunnelSettings(this)
         val count = settings.packages().size
         return when (settings.mode()) {
-            SplitTunnelSettings.Mode.ALL -> Strings.t("All apps use MSN-GUARD")
+            SplitTunnelSettings.Mode.ALL -> Strings.t("All apps use Saccad-Eather")
             SplitTunnelSettings.Mode.INCLUDE ->
                 if (count == 1) Strings.t("Only 1 selected app")
                 else Strings.tf("Only %s selected apps", count)
@@ -15215,7 +15215,7 @@ class MainActivity : Activity() {
         WIREGUARD("WireGuard", "wireguard", "WireGuard tunnel", true),
         WARP_IN_WARP("WARP-on-WARP", "gool", "Double-layer tunnel", true),
 
-        /** Public Lantern servers via Radiance; MSN-GUARD owns the Android TUN.
+        /** Public Lantern servers via Radiance; Saccad-Eather owns the Android TUN.
          *  v3.2.26: sits 4th so the 2×4 rail reads WireGuard · MASQUE · WoW ·
          *  Lantern on row one — the order the user asked for. */
         LANTERN("Lantern", "lantern", "Public Lantern servers; automatic selection", true),

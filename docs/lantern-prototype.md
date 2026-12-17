@@ -12,7 +12,7 @@ inbound with a loopback-only mixed HTTP/SOCKS listener:
 ```text
 Android applications
         |
-MSN-GUARD VpnService + TUN
+Saccad-Eather VpnService + TUN
         |
 existing Hev engine
         |

@@ -64,7 +64,7 @@ class AppUpdater(private val activity: Activity) {
                         when {
                             release == null -> showMessage(Strings.t("No update available"), Strings.t("No compatible release was found"))
                             !isNewer(release.version, appVersion()) ->
-                                showMessage(Strings.t("You're up to date"), Strings.tf("MSN-GUARD %s is installed", appVersion()))
+                                showMessage(Strings.t("You're up to date"), Strings.tf("Saccad-Eather %s is installed", appVersion()))
                             else -> announceUpdate(release)
                         }
                     }
@@ -83,7 +83,7 @@ class AppUpdater(private val activity: Activity) {
         dialogBuilder()
             .setTitle(Strings.t("Update available"))
             .setMessage(
-                Strings.tf("MSN-GUARD %s has been released. You are on %s.", release.version, appVersion()) + "\n\n" +
+                Strings.tf("Saccad-Eather %s has been released. You are on %s.", release.version, appVersion()) + "\n\n" +
                     Strings.t("Tapping Update opens the download in your browser. Open the downloaded file to install it.")
             )
             .setNegativeButton(Strings.t("Later"), null)
