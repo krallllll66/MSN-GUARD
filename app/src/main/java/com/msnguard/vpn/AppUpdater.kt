@@ -119,7 +119,7 @@ class AppUpdater(private val activity: Activity) {
             connectTimeout = 10_000
             readTimeout = 20_000
             setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("User-Agent", "MSN-GUARD-Android")
+            setRequestProperty("User-Agent", "Saccad-Eather-Android")
         }
         try {
             if (connection.responseCode == HttpURLConnection.HTTP_NOT_FOUND) return null
