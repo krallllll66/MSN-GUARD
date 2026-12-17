@@ -6367,6 +6367,56 @@ class MainActivity : Activity() {
         return -1
     }
 
+    /**
+     * Connection + crash report as a collapsed accordion: closed by default so it never
+     * crowds the page, and when opened it shows the whole report (app log incl. the
+     * previous crash/exit record and the core's own log) in a scrollable box, refreshed
+     * while visible. COPY / SHARE act on the full file; FULL SCREEN opens the Logs page.
+     */
+    private fun buildReportAccordion(): View {
+        val text = label(textSize = 12f, color = INK).apply {
+            typeface = android.graphics.Typeface.MONOSPACE
+            setTextIsSelectable(true)
+        }
+        val box = ScrollView(this).apply {
+            isFillViewport = false
+            addView(text)
+            setOnTouchListener { v, _ ->
+                v.parent?.requestDisallowInterceptTouchEvent(true)
+                false
+            }
+        }
+        val handler = Handler(Looper.getMainLooper())
+        var shown: String? = null
+        val refresh = object : Runnable {
+            override fun run() {
+                if (!box.isShown) { handler.postDelayed(this, 1500L); return }
+                val t = runCatching { fullLogText() }.getOrDefault("")
+                if (t != shown) {
+                    shown = t
+                    text.text = t.takeLast(60_000)
+                    box.post { box.fullScroll(View.FOCUS_DOWN) }
+                }
+                handler.postDelayed(this, 1500L)
+            }
+        }
+        return expandableSection(Strings.t("CONNECTION & CRASH REPORT"), "connection_crash_report") { b ->
+            b.addView(box, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(320)))
+            val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+            row.addView(createLogActionButton(Strings.t("COPY")) { copyFullLog() })
+            row.addView(createLogActionButton(Strings.t("SHARE")) { shareFullLog() })
+            row.addView(createLogActionButton(Strings.t("FULL SCREEN")) { openLogsScreen() })
+            b.addView(row, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(8) })
+            b.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) { handler.removeCallbacks(refresh); refresh.run() }
+                override fun onViewDetachedFromWindow(v: View) { handler.removeCallbacks(refresh) }
+            })
+        }
+    }
+
     private fun openLogsScreen() {
         showingLogs = true
         logsPage?.let(pageHost::removeView)
@@ -7885,7 +7935,7 @@ class MainActivity : Activity() {
             // Both rows came off the home screen's action bar, which was removed to make
             // room for a six-transport rail. They sit under Log verbosity because that is
             // the row that decides what the log will contain.
-            body.addView(navRow(Strings.t("Log"), Strings.t("What the tunnel did")) { openLogsScreen() }, LinearLayout.LayoutParams(
+            body.addView(buildReportAccordion(), LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(8) })

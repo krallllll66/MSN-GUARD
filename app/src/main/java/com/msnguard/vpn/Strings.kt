@@ -271,6 +271,8 @@ object Strings {
         "CONNECTION" to Triple("CONNECTION", "تنظیمات اتصال", "连接"),
         "CONNECTION SHAPING" to Triple("CONNECTION SHAPING", "شکل‌دهی اتصال", "连接塑形"),
         "COPY" to Triple("COPY", "کپی", "复制"),
+        "CONNECTION & CRASH REPORT" to Triple("CONNECTION & CRASH REPORT", "گزارش اتصال و کرش", "连接与崩溃报告"),
+        "FULL SCREEN" to Triple("FULL SCREEN", "تمام‌صفحه", "全屏"),
         "CURRENT" to Triple("CURRENT", "فعلی", "当前"),
         "Cache & refresh" to Triple("Cache & refresh", "کش و به‌روزرسانی", "缓存与刷新"),
         "Canada" to Triple("Canada", "کانادا", "加拿大"),
