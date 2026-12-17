@@ -540,7 +540,55 @@ class MainActivity : Activity() {
         }
     }
 
+    /**
+     * Diagnostics for "the app closes by itself": a Java crash handler writes the stack to a file,
+     * and on the next launch both that and Android's own exit record (reason, signal, native
+     * tombstone summary) are copied into the connection log so they can be read and exported.
+     */
+    private fun installCrashDiagnostics() {
+        try {
+            val f = java.io.File(filesDir, "last-crash.txt")
+            if (f.exists()) {
+                ConnectionLog.record("CRASH (java) in previous run:\n" + f.readText().take(2500))
+                f.delete()
+            }
+            val old = Thread.getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler { t, e ->
+                runCatching { f.writeText("thread=${t.name}\n" + android.util.Log.getStackTraceString(e)) }
+                old?.uncaughtException(t, e)
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                val am = getSystemService(android.app.ActivityManager::class.java)
+                val seenFile = java.io.File(filesDir, "exit-seen.txt")
+                val seen = runCatching { seenFile.readText().trim().toLong() }.getOrDefault(0L)
+                val infos = am.getHistoricalProcessExitReasons(packageName, 0, 5)
+                infos.filter { it.timestamp > seen }.sortedBy { it.timestamp }.forEach { i ->
+                    val bad = i.reason == android.app.ApplicationExitInfo.REASON_CRASH ||
+                        i.reason == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE ||
+                        i.reason == android.app.ApplicationExitInfo.REASON_ANR ||
+                        i.reason == android.app.ApplicationExitInfo.REASON_SIGNALED ||
+                        i.reason == android.app.ApplicationExitInfo.REASON_LOW_MEMORY ||
+                        i.reason == android.app.ApplicationExitInfo.REASON_INITIALIZATION_FAILURE
+                    if (bad) {
+                        var extra = ""
+                        if (i.reason == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE) {
+                            extra = runCatching {
+                                i.traceInputStream?.bufferedReader()?.readText()?.take(1500).orEmpty()
+                            }.getOrDefault("")
+                        }
+                        ConnectionLog.record(
+                            "EXIT reason=${i.reason} status=${i.status} importance=${i.importance} desc=${i.description}" +
+                                (if (extra.isNotBlank()) "\n$extra" else "")
+                        )
+                    }
+                }
+                infos.maxOfOrNull { it.timestamp }?.let { runCatching { seenFile.writeText(it.toString()) } }
+            }
+        } catch (_: Throwable) {}
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        installCrashDiagnostics()
         // No DynamicColors. The two Orbit palettes are fixed, and letting the OS
         // inject Material You colours repainted theme-derived surfaces (ripple
         // tints, dialog backgrounds) in the phone's wallpaper hues, which is
